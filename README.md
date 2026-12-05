@@ -6,4 +6,4 @@ Fly across seven cities and a little bit of the moon, make friends, run errands 
 
 Works in any modern browser on a computer, tablet or phone. Browsers with WebGPU get the new renderer; others keep the classic look. Progress is saved in your browser.
 
-Current version: v536.2 (breadcrumbs: on a phone, if the game closes while loading, the next load screen says where the last one stopped; before that v536.1, best foot forward: pigeons step as they walk, their feet keeping pace with the ground instead of sliding; and v536, light packer: on a phone the city's shapes are stored more compactly while the game loads, about 380 MB less memory to get to the title, looking the same)
+Current version: v536.3 (catch your breath: on a phone the game rests two seconds before it first draws the city, and a closed load's note on the next load screen names the exact frame or city build; before that v536.2, breadcrumbs: on a phone, if the game closes while loading, the next load screen says where the last one stopped; and v536.1, best foot forward: pigeons step as they walk, their feet keeping pace with the ground instead of sliding)
