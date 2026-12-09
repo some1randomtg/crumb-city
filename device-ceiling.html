@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Device ceiling</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;padding:14px 14px 40px;background:#15151a;color:#f4f1e8;font:17px/1.4 system-ui,-apple-system,sans-serif}
+  h1{font-size:22px;margin:0 0 4px}
+  p{margin:6px 0}
+  .small{font-size:14px;color:#b9b5a8}
+  button{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:16px;font:600 19px system-ui,sans-serif;border:0;border-radius:10px;background:#7fdcc3;color:#10201b}
+  button.alt{background:#2b2b34;color:#f4f1e8;font-size:16px;padding:12px}
+  button:disabled{opacity:.45}
+  #big{font:700 44px/1.1 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 2px}
+  #now{font-size:15px;color:#b9b5a8;min-height:22px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#1f1f27;border-radius:8px;padding:10px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+  .box{border:2px solid #3a3a46;border-radius:10px;padding:10px 12px;margin:12px 0}
+  .bad{border-color:#e8836b}.good{border-color:#7fdcc3}
+  canvas.hold{display:none}
+</style></head><body>
+<h1>Device ceiling</h1>
+<p class="small">Fills this tab's memory in steps until the browser closes it. Nothing is sent anywhere. After the tab dies, open this page again: it shows the last step that finished. Keep the screen on, and close other tabs first.</p>
+
+<div id="last" class="box" hidden></div>
+
+<div class="box">
+  <div id="big">0 MB</div>
+  <div id="now">Ready.</div>
+  <pre id="bycat"></pre>
+</div>
+
+<button id="all">Start: all kinds together</button>
+<button class="alt" data-cat="canvas">Canvases only (iOS caps these)</button>
+<button class="alt" data-cat="gl">WebGL buffers and textures only</button>
+<button class="alt" data-cat="buf">Typed arrays only</button>
+<button class="alt" data-cat="heap">JS heap only</button>
+<button class="alt" id="clear">Clear saved results</button>
+
+<div class="box"><b>This device</b><pre id="dev"></pre></div>
+<div class="box"><b>Earlier runs on this device</b><pre id="hist">(none)</pre></div>
+
+<script>
+// Memory ceiling of one tab. A step is STEP MB, rotated through the kinds being tested (all, or one). Before each step the page
+// saves "attempting"; after it, "ok" (localStorage key cc.ceiling545). A tab that dies leaves "attempting" behind: that is the
+// reload's answer: the last good total, per kind, and what was being made when it died.
+// ?step=N (MB per step, default 64)  ?stop=N (stop politely at N MB, for a desktop check: not a real crash)  ?cat=canvas|gl|buf|heap|all (start at once)
+const Q = new URLSearchParams(location.search), STEP = Math.max(8, +(Q.get('step') || 64)), STOP = +(Q.get('stop') || 0), KEY = 'cc.ceiling545', $ = id => document.getElementById(id);
+const hold = {canvas: [], gl: [], buf: [], heap: []}, mb = {canvas: 0, gl: 0, buf: 0, heap: 0};
+let glc = null, gl = null, stopFlag = false;
+const sum = o => o.canvas + o.gl + o.buf + o.heap;
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{"hist":[]}'); } catch (e){ return {hist: []}; } };
+const save = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e){} };
+
+function mk(kind, n){   // n MB of one kind, really touched (a page nobody wrote to may not be counted)
+  if (kind === 'heap'){ const a = []; for (let i = 0; i < n/16; i++){ const r = new Array(2e6); for (let j = 0; j < r.length; j++) r[j] = Math.random(); a.push(r); } hold.heap.push(a); }
+  else if (kind === 'buf'){ for (let i = 0; i < n/16; i++){ const b = new Uint8Array(16*2**20); for (let j = 0; j < b.length; j += 4096) b[j] = j; hold.buf.push(b); } }
+  else if (kind === 'canvas'){ for (let i = 0; i < n/64; i++){ const c = document.createElement('canvas'); c.width = c.height = 4096; c.className = 'hold'; const g = c.getContext('2d');
+      g.fillStyle = '#' + ((Math.random()*0xffffff) | 0).toString(16).padStart(6, '0'); g.fillRect(0, 0, 4096, 4096); g.fillStyle = '#fff'; g.fillRect(i, i, 64, 64); g.getImageData(0, 0, 1, 1); hold.canvas.push(c); } if (n < 64) throw new Error('step under 64 MB for canvases'); }
+  else if (kind === 'gl'){
+    if (!gl){ glc = document.createElement('canvas'); glc.width = glc.height = 16; gl = glc.getContext('webgl2') || glc.getContext('webgl'); if (!gl) throw new Error('no WebGL'); glc.addEventListener('webglcontextlost', () => { $('now').textContent += ' (WebGL context lost)'; }); }
+    // half buffers (16 MB each), half textures (2048 x 2048 RGBA, 16 MB each)
+    for (let i = 0; i < n/32; i++){ const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(16*2**20).fill(i + 1), gl.STATIC_DRAW); hold.gl.push(b);
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 2048, 2048, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16*2**20).fill(i + 7)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); hold.gl.push(t); }
+    gl.finish(); const e = gl.getError(); if (e) throw new Error('WebGL error ' + e); if (gl.isContextLost()) throw new Error('WebGL context lost'); }
+}
+
+const nap = ms => new Promise(r => setTimeout(r, ms));
+function paint(cur){ $('big').textContent = sum(mb) + ' MB'; $('bycat').textContent = Object.keys(mb).map(k => k.padEnd(7) + String(mb[k]).padStart(6) + ' MB').join('\n') + (performance.memory ? '\nJS heap (reported) ' + Math.round(performance.memory.usedJSHeapSize/2**20) + ' MB' : ''); if (cur) $('now').textContent = cur; }
+
+async function run(cat){
+  const kinds = cat === 'all' ? ['heap', 'buf', 'gl', 'canvas'] : [cat], st = load(), rec = {id: Date.now(), cat, step: STEP, started: new Date().toISOString(), status: 'running', mb: {...mb}, total: 0, attempting: '', ua: navigator.userAgent};
+  st.cur = rec; save(st); stopFlag = false;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  for (let i = 0; ; i++){
+    const kind = kinds[i % kinds.length];   // with all kinds, a step is STEP/4 MB of each in turn
+    const n = Math.max(cat === 'all' ? STEP/4 : STEP, kind === 'canvas' ? 64 : kind === 'gl' ? 32 : 16);
+    rec.attempting = kind + ' +' + n + ' MB (to ' + (sum(mb) + n) + ' MB)'; save(st); paint('Making ' + rec.attempting + ' …'); await nap(60);
+    try { mk(kind, n); mb[kind] += n; } catch (e){ rec.status = 'stopped: ' + e.message; break; }
+    rec.mb = {...mb}; rec.total = sum(mb); rec.attempting = ''; save(st); paint('Held ' + rec.total + ' MB. Next …'); await nap(120);
+    if (STOP && sum(mb) >= STOP){ rec.status = 'stopped at the limit you set (?stop=' + STOP + '), not a crash'; break; }
+    if (stopFlag){ rec.status = 'stopped by hand'; break; }
+  }
+  rec.finished = new Date().toISOString(); st.hist = (st.hist || []).concat([{...rec}]).slice(-12); st.cur = null; save(st);
+  paint('Done: ' + rec.status); document.querySelectorAll('button').forEach(b => b.disabled = false); showLast(); showHist(); return rec;
+}
+
+function fmt(r){ const m = r.mb || {}; return `${r.cat} run, ${r.started ? r.started.slice(0, 16).replace('T', ' ') : ''}\n  last good total: ${r.total} MB (heap ${m.heap | 0}, arrays ${m.buf | 0}, WebGL ${m.gl | 0}, canvases ${m.canvas | 0})\n  ${r.status === 'running' ? 'DIED while making: ' + (r.attempting || '(between steps)') : r.status}`; }
+function showLast(){ const st = load(), box = $('last');
+  if (st.cur){ const r = st.cur; r.status = 'running'; st.hist = (st.hist || []).concat([{...r}]).slice(-12); st.cur = null; save(st); box.hidden = false; box.className = 'box bad';
+    box.innerHTML = '<b>The last run ended when the tab closed.</b><pre></pre><p class="small">Write down the last good total, and the kind it was making. Run it again for the other kinds if you like.</p>'; box.querySelector('pre').textContent = fmt(r); showHist(); }
+  else if (st.hist && st.hist.length){ const r = st.hist[st.hist.length - 1]; box.hidden = false; box.className = 'box good'; box.innerHTML = '<b>Last result</b><pre></pre>'; box.querySelector('pre').textContent = fmt(r); } }
+function showHist(){ const st = load(); $('hist').textContent = (st.hist || []).length ? st.hist.map(fmt).reverse().join('\n\n') : '(none)'; }
+function device(){ const o = []; o.push('UA: ' + navigator.userAgent); o.push(`screen ${screen.width}x${screen.height} @${devicePixelRatio}, touch ${navigator.maxTouchPoints}`); if (navigator.deviceMemory) o.push('deviceMemory ' + navigator.deviceMemory + ' GB (Chrome only; capped)'); o.push('cores ' + (navigator.hardwareConcurrency || '?'));
+  try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), x = g && g.getExtension('WEBGL_debug_renderer_info'); o.push('GPU: ' + (x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g ? 'WebGL (no renderer string)' : 'no WebGL')); if (g) o.push('max texture ' + g.getParameter(g.MAX_TEXTURE_SIZE)); } catch (e){}
+  o.push('WebGPU: ' + (navigator.gpu ? 'present' : 'absent') + ', secure context: ' + isSecureContext); $('dev').textContent = o.join('\n'); }
+
+$('all').onclick = () => run('all');
+document.querySelectorAll('button[data-cat]').forEach(b => b.onclick = () => run(b.dataset.cat));
+$('clear').onclick = () => { try { localStorage.removeItem(KEY); } catch (e){} $('last').hidden = true; showHist(); };
+device(); showLast(); showHist(); paint('Ready.');
+if (Q.get('cat')) run(Q.get('cat'));
+window.__ceiling = {run, state: () => ({mb: {...mb}, load: load()})};
+</script></body></html>
