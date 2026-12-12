@@ -1,0 +1,407 @@
+{
+ "format": 2,
+ "ver": 381,
+ "at": 1792762079205,
+ "S": {
+  "level": 12,
+  "xp": 0,
+  "crumbs": 400,
+  "qi": 0,
+  "qp": 0,
+  "time": 0.39999999999999997,
+  "handouts": 0,
+  "gulls": 0,
+  "eaten": 0,
+  "won": false,
+  "shinies": [],
+  "fav": {},
+  "favFocus": null,
+  "racersFound": [],
+  "met": [],
+  "popped": 0,
+  "rides": 0,
+  "tramStops": [],
+  "photos": 0,
+  "scarf": false,
+  "tubeRides": 0,
+  "riverRides": 0,
+  "riverPiers": [],
+  "chipGulls": 0,
+  "tubeStops": [],
+  "dvis": [],
+  "ch2seen": false,
+  "won2": false,
+  "pebbleHome": false,
+  "giraffeRide": false,
+  "fam": {
+   "stage": "none",
+   "hearts": 0,
+   "site": -1,
+   "twigs": 0,
+   "inc": 0,
+   "feeds": 0,
+   "t": 0
+  },
+  "trainRides": 0,
+  "trainStops": [],
+  "events": [],
+  "murals": [],
+  "passport": {},
+  "hugCoo": false,
+  "alarms": 0,
+  "headRides": 0,
+  "hats": 0,
+  "piano": false,
+  "swung": false,
+  "slid": false,
+  "headers": 0,
+  "props": {},
+  "bag": {},
+  "notes": [],
+  "qloot": {},
+  "dug": false,
+  "bellsRung": false,
+  "hatsCaught": 0,
+  "visited": {
+   "park": true,
+   "cafe": true,
+   "bakery": true,
+   "books": true,
+   "pets": true,
+   "florist": true,
+   "roost": true,
+   "oldtown": true,
+   "church": true,
+   "harbour": true,
+   "market": true,
+   "roxy": true,
+   "laundry": true,
+   "lake": true,
+   "suburbs": true,
+   "tube": true,
+   "river": true,
+   "beach": true,
+   "museum": true,
+   "pub": true,
+   "zoo": true,
+   "station": true,
+   "featherland": true,
+   "lostprop": true,
+   "antiques": true,
+   "toys": true,
+   "hats": true,
+   "chippy": true,
+   "bosun": true,
+   "studio": true,
+   "library": true,
+   "bikes": true,
+   "number7": true,
+   "music": true,
+   "gazette": true,
+   "midtown": true,
+   "pigeonpark": true,
+   "naturalhistory": true,
+   "empire": true,
+   "sunnyside": true,
+   "maplegrove": true,
+   "mgschool": true,
+   "airport": true,
+   "pecking": true,
+   "pond": true,
+   "loft": true,
+   "broodlyn": true,
+   "bridge": true,
+   "libirdy": true,
+   "garden": true,
+   "deli": true,
+   "timessquab": true,
+   "chess": true,
+   "peeza": true,
+   "pica": true,
+   "tiffeathers": true,
+   "socialclub": true,
+   "twoscoops": true,
+   "vinyl": true,
+   "beans": true,
+   "redcrook": true,
+   "lobsterpot": true,
+   "flea": true,
+   "aquarium": true,
+   "pbpalace": true,
+   "pbnevsky": true,
+   "pbport": true,
+   "campus47": true,
+   "wild47": true,
+   "schools47": true,
+   "bkair": true,
+   "bkmonk": true,
+   "bkkhao": true,
+   "bkpalace": true,
+   "tkair": true,
+   "tkscramble": true,
+   "tktower": true,
+   "tkpark": true,
+   "tkgion": true,
+   "tkinari": true,
+   "tkakiba": true,
+   "tkshinjuku": true,
+   "tkosaka": true,
+   "tknara": true,
+   "tksttokyo": true,
+   "tkstryogoku": true,
+   "tktsukiji": true,
+   "tkhimeji": true,
+   "tkasakusa": true
+  },
+  "wornHat": null,
+  "tipsSeen": [],
+  "seenV2": false,
+  "planeRide": false,
+  "empireTop": false,
+  "story": "mafia",
+  "tut": 9,
+  "job": 11,
+  "jobStage": "done",
+  "jobAt": 0,
+  "busted": 0,
+  "fedora": false,
+  "lookouts": [],
+  "collectAt": 0,
+  "ticket29": null,
+  "loyalPaid29": false,
+  "half29": false,
+  "cooCam29": false,
+  "chessWins": 0,
+  "chessPigeon": false,
+  "view29": false,
+  "bridge29": false,
+  "libTop29": false,
+  "hoard": [],
+  "lootFound": 0,
+  "stashes": 0,
+  "raids": 0,
+  "stellaSales": 0,
+  "stellaScold": false,
+  "gear": {},
+  "shell30": 11,
+  "peter30": false,
+  "cine30": {},
+  "tank30": false,
+  "goldie32": false,
+  "look33": null,
+  "fab33": false,
+  "kevin33": null,
+  "selfies33": [],
+  "crowWins35": 0,
+  "seenVer": 381,
+  "op30": null,
+  "pbPerch": [],
+  "shellSide": null,
+  "dash30": 0,
+  "dashDone30": false,
+  "v38": {},
+  "v39": {},
+  "tree": {
+   "a": []
+  },
+  "err": {
+   "list": [
+    {
+     "k": "high",
+     "n": 40,
+     "id": "16ko2o",
+     "base": 0,
+     "rw": {
+      "xp": 46,
+      "crumbs": 15,
+      "caps": 0,
+      "loot": false
+     },
+     "top": 0.35500000000000004
+    },
+    {
+     "k": "crumbs",
+     "n": 20,
+     "id": "f1fid2",
+     "base": 0,
+     "rw": {
+      "xp": 46,
+      "crumbs": 9,
+      "caps": 1,
+      "loot": false
+     },
+     "rd": 1
+    },
+    {
+     "k": "handout",
+     "n": 3,
+     "id": "gb2vyr",
+     "base": 0,
+     "rw": {
+      "xp": 46,
+      "crumbs": 11,
+      "caps": 0,
+      "loot": false
+     }
+    }
+   ],
+   "claimed": 0,
+   "flown": 0.23618583894651846,
+   "coos": 0,
+   "dawn": 0,
+   "crumbsEarned": 400,
+   "maxAlt": 0.35500000000000004
+  },
+  "alm": {
+   "got": [
+    "uni1"
+   ]
+  },
+  "tunes45": [],
+  "v47": {},
+  "v48": {
+   "been": true
+  },
+  "v49": {},
+  "v50": {},
+  "v51": {},
+  "v60": {},
+  "v62": {},
+  "v67": {},
+  "v95": {
+   "para": 0,
+   "rank": "Intern (Unpaid)",
+   "day": "Fri Oct 23 2026",
+   "dayCombo": 1,
+   "claimed": 0,
+   "tk": [
+    {
+     "k": "eat",
+     "n": 15,
+     "b": 0,
+     "done": 0,
+     "id": "COO-3231"
+    },
+    {
+     "k": "stash",
+     "n": 2,
+     "b": 0,
+     "done": 0,
+     "id": "COO-7693"
+    },
+    {
+     "k": "xp",
+     "n": 396,
+     "b": 0,
+     "done": 0,
+     "id": "COO-3905"
+    }
+   ]
+  },
+  "v124": {
+   "home48": 1,
+   "gone": 1,
+   "read": 1
+  },
+  "v57": {},
+  "v900mg": {
+   "lad": {
+    "park": {
+     "beat": 0,
+     "tries": 0,
+     "wins": 0
+    },
+    "quiz": {
+     "beat": 0,
+     "tries": 0,
+     "wins": 0
+    },
+    "tetris": {
+     "beat": 0,
+     "tries": 0,
+     "wins": 0
+    },
+    "blackjack": {
+     "beat": 0,
+     "tries": 0,
+     "wins": 0
+    },
+    "arcade": {
+     "beat": 0,
+     "tries": 0,
+     "wins": 0
+    },
+    "tour": {
+     "beat": 0,
+     "tries": 0,
+     "wins": 0
+    },
+    "stock": {
+     "beat": 0,
+     "tries": 0,
+     "wins": 0
+    }
+   },
+   "pl": {
+    "cleared": {},
+    "best": 0,
+    "ch": 0
+   }
+  },
+  "v316pos": [
+   1700,
+   0.4,
+   -2300,
+   0
+  ],
+  "v56": {},
+  "v118": {},
+  "v97": {},
+  "v101": {
+   "fish": {},
+   "dex": {},
+   "pots": [
+    {
+     "k": "tomato",
+     "g": 0,
+     "w": ""
+    },
+    {
+     "k": "shiso",
+     "g": 0,
+     "w": ""
+    },
+    {
+     "k": "bonsai",
+     "g": 0,
+     "w": ""
+    }
+   ],
+   "veg": {},
+   "dayN": 0,
+   "lT": 0.39999999999999997
+  },
+  "v122": {
+   "seen": []
+  },
+  "v365log": [
+   [
+    "Boris Kempinski",
+    "(Through a mouthful of melon pan, in his own tank, in his own aquarium.) Pidge! Tokyoo is free, I am home, and I have eaten an entire bakery. Four stars. The croissants were Japanese, so they were perfect, which is suspicious.",
+    1792762057926
+   ]
+  ],
+  "v52": {},
+  "v53": {},
+  "v54": {},
+  "v55": {},
+  "v58": {},
+  "v59": {},
+  "v61": {},
+  "v63": {},
+  "v64": {},
+  "v65": {},
+  "v66": {},
+  "war48": 55
+ }
+}
